@@ -2,7 +2,7 @@ class Calculator:
     def add(self, a: float, b: float) -> float:
         return a + b
     def subtract(self, a: float, b: float) -> float:
-           return 0  # исправлено: был порядок b - a
+           return a - b # исправлено: был порядок b - a
     def multiply(self, a: float, b: float) -> float:
         return a * b  # исправлено: было захардкоженное 4.0
 
