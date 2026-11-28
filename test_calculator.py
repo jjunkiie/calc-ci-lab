@@ -1,15 +1,10 @@
 # test_calculator.py
 import pytest
-
 from calculator import Calculator
-
-
 @pytest.fixture
 def calc() -> Calculator:
     return Calculator()
-
-
-# ---------- Базовые тесты (starter) ----------
+#  Базовые тесты
 def test_add(calc):
     assert calc.add(2, 3) == 5
 
@@ -31,7 +26,7 @@ def test_divide_by_zero_raises(calc):
         calc.divide(1, 0)
 
 
-# ---------- Новые параметризованные тесты ----------
+#Новые тесты
 @pytest.mark.parametrize(
     "a, b, expected",
     [
@@ -44,8 +39,6 @@ def test_divide_by_zero_raises(calc):
 )
 def test_divide_parametrized(calc, a, b, expected):
     assert calc.divide(a, b) == pytest.approx(expected)
-
-
 @pytest.mark.parametrize(
     "a, b, expected",
     [
@@ -70,8 +63,6 @@ def test_add_parametrized(calc, a, b, expected):
 )
 def test_subtract_parametrized(calc, a, b, expected):
     assert calc.subtract(a, b) == expected
-
-
 @pytest.mark.parametrize(
     "a, b, expected",
     [
@@ -84,8 +75,6 @@ def test_subtract_parametrized(calc, a, b, expected):
 )
 def test_multiply_parametrized(calc, a, b, expected):
     assert calc.multiply(a, b) == pytest.approx(expected)
-
-
 @pytest.mark.parametrize("a", [0, 1, -5, 3.14])
 def test_divide_by_zero_parametrized(calc, a):
     with pytest.raises(ValueError):
